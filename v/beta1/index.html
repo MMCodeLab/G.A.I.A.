@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Itinerari nel mondo</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="../../" style="position:fixed;z-index:3000;bottom:12px;left:12px;background:#ff5a4d;color:#fff;padding:8px 14px;border-radius:99px;font:600 13px system-ui;text-decoration:none">↑ Ultima versione</a>
+<header id="top"><h1>🌍 Itinerari nel mondo</h1><span class="beta">BETA 1</span></header>
+
+<section id="home">
+  <div id="globe"></div>
+  <p id="hint">Ruota il globo e tocca un punto</p>
+  <nav id="cities"></nav>
+  <div id="toast" hidden></div>
+</section>
+
+<section id="city" hidden>
+  <button id="back">← Globo</button>
+  <div id="map"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2"></script>
+<script src="js/city.js"></script>
+<script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
-var C = 'itinerari-beta1';
-var SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/city.js', 'data/cities.json', 'data/madrid.json', 'manifest.webmanifest', 'icons/icon.svg'];
+var C = 'gaia-beta2';
+var SHELL = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/app.js', 'js/city.js', 'data/cities.json', 'data/madrid.json', 'data/paris.json', 'data/vienna.json', 'versions.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 var CDN = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 
 self.addEventListener('install', function (e) {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET') return;
   var u = new URL(r.url);
   if (u.origin === location.origin) {
-    // file del sito: prima la rete (così gli aggiornamenti arrivano), poi la cache se sei offline
+    // file del sito: prima la rete (gli aggiornamenti arrivano subito), se sei offline la cache
     e.respondWith(fetch(r).then(function (res) {
       var cp = res.clone(); caches.open(C).then(function (c) { c.put(r, cp); }); return res;
     }).catch(function () { return caches.match(r); }));

@@ -1,0 +1,12 @@
+[
+ {
+  "name": "BETA 2",
+  "path": "./",
+  "note": "Elenco itinerari, Parigi e Vienna, alloggio e percorso, impostazioni"
+ },
+ {
+  "name": "BETA 1",
+  "path": "v/beta1/",
+  "note": "Prima versione: globo e Madrid"
+ }
+]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Itinerari nel mondo</title>
+<title>Gaia</title>
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -12,22 +12,46 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header id="top"><h1>🌍 Itinerari nel mondo</h1><span class="beta">BETA 1</span></header>
+<header id="top"><h1>🌍 Gaia</h1><button id="ver" class="beta"></button><button id="gear" aria-label="Impostazioni">⚙️</button></header>
 
-<section id="home">
+<section id="home" class="view">
   <div id="globe"></div>
+  <aside id="list" class="glass"><h2>Itinerari</h2><div id="items"></div></aside>
   <p id="hint">Ruota il globo e tocca un punto</p>
-  <nav id="cities"></nav>
-  <div id="toast" hidden></div>
 </section>
 
-<section id="city" hidden>
-  <button id="back">← Globo</button>
+<section id="city" class="view off">
+  <button id="back" class="pill">← Globo</button>
+  <button id="sideBtn" class="pill">☰ Tappe</button>
   <div id="map"></div>
+  <aside id="side" class="glass closed">
+    <h2 id="sideTitle">Tappe</h2>
+    <div class="stay">
+      <input id="stayIn" placeholder="Dove alloggi? (indirizzo o hotel)">
+      <div class="row"><button id="stayGo">Imposta</button><button id="stayMe">Uso la mia posizione</button><button id="stayDel" hidden>Togli</button></div>
+      <p id="stayInfo" class="mu"></p>
+    </div>
+    <ol id="stops"></ol>
+    <p id="total" class="mu"></p>
+  </aside>
 </section>
+
+<div id="settings" class="modal" hidden>
+  <div class="sheet glass">
+    <button id="close" aria-label="Chiudi">✕</button>
+    <h2>Impostazioni</h2>
+    <h3>Versioni</h3><div id="vers"></div>
+    <h3>Feedback</h3>
+    <textarea id="fb" placeholder="Cosa non funziona? Cosa vorresti?"></textarea>
+    <div class="row"><button id="fbGit">Invia su GitHub</button><button id="fbMail" hidden>Invia via email</button></div>
+    <p class="mu" id="about"></p>
+  </div>
+</div>
+<div id="toast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2"></script>
+<script src="js/config.js"></script>
 <script src="js/city.js"></script>
 <script src="js/app.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>

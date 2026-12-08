@@ -1,3 +1,29 @@
 [
-  {"id": "madrid", "name": "Madrid", "country": "Spagna", "lat": 40.4168, "lng": -3.7038, "data": "data/madrid.json"}
+ {
+  "id": "madrid",
+  "name": "Madrid",
+  "country": "Spagna",
+  "flag": "🇪🇸",
+  "lat": 40.4168,
+  "lng": -3.7038,
+  "data": "data/madrid.json"
+ },
+ {
+  "id": "paris",
+  "name": "Parigi",
+  "country": "Francia",
+  "flag": "🇫🇷",
+  "lat": 48.8566,
+  "lng": 2.3522,
+  "data": "data/paris.json"
+ },
+ {
+  "id": "vienna",
+  "name": "Vienna",
+  "country": "Austria",
+  "flag": "🇦🇹",
+  "lat": 48.2082,
+  "lng": 16.3738,
+  "data": "data/vienna.json"
+ }
 ]

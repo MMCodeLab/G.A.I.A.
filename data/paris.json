@@ -1,0 +1,131 @@
+{
+ "name": "Parigi",
+ "center": [
+  48.8566,
+  2.34
+ ],
+ "zoom": 12,
+ "minZoom": 11,
+ "bounds": [
+  [
+   48.78,
+   2.15
+  ],
+  [
+   48.93,
+   2.52
+  ]
+ ],
+ "places": [
+  {
+   "n": "Torre Eiffel",
+   "ll": [
+    48.8584,
+    2.2945
+   ],
+   "w": "Eiffel Tower",
+   "d": "Il simbolo di Parigi, alta 330 metri e costruita nel 1889. Si sale in ascensore o per le scale fino al secondo piano.",
+   "t": "Prenota online: la coda sul posto è lunga."
+  },
+  {
+   "n": "Trocadéro",
+   "ll": [
+    48.8616,
+    2.2893
+   ],
+   "w": "Trocadéro Gardens",
+   "d": "Terrazza di fronte alla Torre Eiffel, con giardini e fontane: il punto classico per le foto.",
+   "t": "Bella al tramonto, quando la torre si illumina."
+  },
+  {
+   "n": "Arco di Trionfo",
+   "ll": [
+    48.8738,
+    2.295
+   ],
+   "w": "Arc de Triomphe",
+   "d": "Arco voluto da Napoleone in cima agli Champs-Élysées. Dalla terrazza si vedono i 12 viali che partono a raggiera.",
+   "t": "Si raggiunge con il sottopassaggio: non attraversare la rotonda."
+  },
+  {
+   "n": "Place de la Concorde e Tuileries",
+   "ll": [
+    48.8645,
+    2.3235
+   ],
+   "w": "Place de la Concorde",
+   "d": "La grande piazza con l’obelisco egizio, da cui parte il Giardino delle Tuileries fino al Louvre.",
+   "t": "Passeggiata comoda a piedi fino al Louvre."
+  },
+  {
+   "n": "Louvre",
+   "ll": [
+    48.8606,
+    2.3376
+   ],
+   "w": "Louvre",
+   "d": "Il museo più visitato del mondo: Gioconda, Venere di Milo, Vittoria di Samotracia e la piramide di vetro.",
+   "t": "Prenota un orario online. Chiuso il martedì (verifica)."
+  },
+  {
+   "n": "Musée d’Orsay",
+   "ll": [
+    48.86,
+    2.3266
+   ],
+   "w": "Musée d'Orsay",
+   "d": "Ex stazione ferroviaria con la più grande collezione di impressionisti: Monet, Renoir, Van Gogh.",
+   "t": "Chiuso il lunedì (verifica)."
+  },
+  {
+   "n": "Notre-Dame",
+   "ll": [
+    48.853,
+    2.3499
+   ],
+   "w": "Notre-Dame de Paris",
+   "d": "La cattedrale gotica sull’Île de la Cité, riaperta dopo l’incendio del 2019. Anche da fuori vale la visita.",
+   "t": "Verifica orari e prenotazione sul sito ufficiale."
+  },
+  {
+   "n": "Sainte-Chapelle",
+   "ll": [
+    48.8554,
+    2.345
+   ],
+   "w": "Sainte-Chapelle",
+   "d": "Cappella gotica del 1200 con altissime vetrate colorate, a due passi da Notre-Dame.",
+   "t": "Meglio con la luce del giorno, quando le vetrate si accendono."
+  },
+  {
+   "n": "Giardini del Lussemburgo",
+   "ll": [
+    48.8462,
+    2.3371
+   ],
+   "w": "Luxembourg Gardens",
+   "d": "Giardino nel Quartiere Latino, con laghetto e le famose sedie verdi.",
+   "t": "Pausa ideale a metà giornata."
+  },
+  {
+   "n": "Montmartre e Sacré-Cœur",
+   "ll": [
+    48.8867,
+    2.3431
+   ],
+   "w": "Sacré-Cœur",
+   "d": "Collina dei pittori con la basilica bianca, la vista sulla città e Place du Tertre.",
+   "t": "Strade in salita: scarpe comode."
+  },
+  {
+   "n": "Le Marais e Place des Vosges",
+   "ll": [
+    48.8555,
+    2.3656
+   ],
+   "w": "Place des Vosges",
+   "d": "Quartiere con botteghe e caffè, e la più antica piazza di Parigi.",
+   "t": "Bello la sera per cenare."
+  }
+ ]
+}
