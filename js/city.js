@@ -1,11 +1,16 @@
-// Mappa di una città: tappe in ordine dall'alloggio, posizione attuale, foto, percorso su Google Maps.
+// Mappa di una città: giorni, tappe, percorso stradale, visitato, alloggio, posizione attuale.
 var Cities = (function () {
-  var map, layer, meLL, meM, D, stay, id, mk = [];
-  var KEY = function () { return 'gaia.stay.' + id; };
+  var map, layer, rlayer, meLL, meM, D, id, stay, plan, S = [], mk = {}, sel = 'all', pick = null, rid = 0, RT = {}, CACHE = {}, warned = false;
+  var mode = jget('gaia.mode', 'foot');
 
-  function saved() { try { return JSON.parse(localStorage.getItem(KEY())); } catch (e) { return null; } }
-  function save(s) { try { s ? localStorage.setItem(KEY(), JSON.stringify(s)) : localStorage.removeItem(KEY()); } catch (e) {} }
+  var planKey = function () { return 'gaia.plan.' + id; };
+  var stayKey = function () { return 'gaia.stay.' + id; };
   function inside(ll, b) { return ll[0] >= b[0][0] && ll[0] <= b[1][0] && ll[1] >= b[0][1] && ll[1] <= b[1][1]; }
+  function start() { return stay ? stay.ll : D.center; }
+  function get(k) { return S.filter(function (p) { return p.n === k; })[0]; }
+  function llOf(k) { return get(k).ll; }
+  function fmtMin(m) { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + ('0' + (m % 60)).slice(-2); }
+  function fmtKm(x) { return x.toFixed(1).replace('.', ',') + ' km'; }
 
   function photo(p) {
     if (p.img) return Promise.resolve(p.img);
@@ -24,32 +29,40 @@ var Cities = (function () {
       .catch(function () { return null; });
   }
 
-  // ordine delle tappe: parte dall'alloggio, prende sempre la più vicina, poi migliora il giro (2-opt)
-  function order(start, pts) {
-    var path = [], left = pts.slice(), cur = start;
-    while (left.length) {
-      var bi = 0, bd = 1e9;
-      left.forEach(function (p, i) { var d = km(cur[0], cur[1], p.ll[0], p.ll[1]); if (d < bd) { bd = d; bi = i; } });
-      cur = left[bi].ll; path.push(left.splice(bi, 1)[0]);
-    }
-    function len(a) { var s = 0, c = start; a.forEach(function (p) { s += km(c[0], c[1], p.ll[0], p.ll[1]); c = p.ll; }); return s; }
-    var imp = true;
-    while (imp) {
-      imp = false;
-      for (var i = 0; i < path.length - 1; i++) for (var j = i + 1; j < path.length; j++) {
-        var t = path.slice(0, i).concat(path.slice(i, j + 1).reverse(), path.slice(j + 1));
-        if (len(t) < len(path) - 1e-9) { path = t; imp = true; }
-      }
-    }
-    return path;
+  /* ---------- piano ---------- */
+  function buildS() {
+    S = D.places.concat(plan.c.map(function (c) { return { n: c.n, ll: c.ll, d: c.d || 'Tappa aggiunta da te.', t: '', custom: true }; }));
   }
+  function included() { return S.filter(function (p) { return plan.x.indexOf(p.n) < 0; }); }
+  function loadPlan() {
+    var p = jget(planKey(), null);
+    plan = p && p.d ? p : { n: 1, d: [[]], x: D.places.filter(function (q) { return q.far; }).map(function (q) { return q.n; }), c: [] };
+    plan.x = plan.x || []; plan.c = plan.c || [];
+  }
+  // tiene il piano allineato alle tappe esistenti
+  function sync() {
+    buildS();
+    var keys = included().map(function (p) { return p.n; });
+    plan.d = plan.d.map(function (day) { return day.filter(function (k) { return keys.indexOf(k) > -1; }); });
+    if (!plan.d.length) plan.d = [[]];
+    var have = Plan.flat(plan.d), miss = included().filter(function (p) { return have.indexOf(p.n) < 0; });
+    if (miss.length) {
+      if (!have.length) plan.d = Plan.build(miss, start(), plan.n || 1);
+      else miss.forEach(function (p) { Plan.insert(plan.d, p.n, p.ll, llOf, start()); });
+    }
+    plan.n = plan.d.length;
+    if (sel !== 'all' && sel >= plan.d.length) sel = 'all';
+  }
+  function reorder() { sync(); plan.d = Plan.build(included(), start(), plan.d.length); render(); }
 
+  /* ---------- mappa ---------- */
   function popup(p, i) {
-    return '<div class="pop"><img alt="">' + (p.g ? '<div class="g">' + esc(p.g) + '</div>' : '') + '<h3>' + esc(p.n) + '</h3><p>' + esc(p.d || '') +
+    return '<div class="pop"><img alt="">' + (i < 0 && p.g ? '<div class="g">' + esc(p.g) + '</div>' : '') + '<h3>' + esc(p.n) + '</h3><p>' + esc(p.d || '') +
       '</p><p class="t">' + esc(p.t || '') + '</p><button onclick="Cities.go(' + i + ')">🚆 Come ci arrivo da dove sono ora</button><small></small></div>';
   }
-  function marker(p, label, i, cls) {
-    var m = L.marker(p.ll, { icon: L.divIcon({ className: '', html: '<div class="pin ' + (cls || '') + '">' + label + '</div>', iconSize: [26, 26] }) }).addTo(layer);
+  function marker(p, label, i, cls, color) {
+    var st = color ? ' style="background:' + color + '"' : '';
+    var m = L.marker(p.ll, { icon: L.divIcon({ className: '', html: '<div class="pin ' + (cls || '') + '"' + st + '>' + label + '</div>', iconSize: [26, 26] }) }).addTo(layer);
     m.bindPopup(popup(p, i), { maxWidth: 260, autoPanPadding: [20, 20] });
     m.on('popupopen', function (e) {
       var el = e.popup.getElement(), img = el.querySelector('img'), sm = el.querySelector('small');
@@ -61,50 +74,134 @@ var Cities = (function () {
     });
     return m;
   }
-
   function render() {
-    layer.clearLayers(); mk = [];
-    var near = D.places.filter(function (p) { return !p.far; }), far = D.places.filter(function (p) { return p.far; });
-    var start = stay ? stay.ll : D.center, path = order(start, near), c = start, tot = 0, rows = '';
+    sync(); jset(planKey(), plan);
+    layer.clearLayers(); rlayer.clearLayers(); mk = {};
+    var v = jget('gaia.visited', {})[id] || [];
     if (stay) marker(stay, '🏨', -1, 'stay');
-    path.forEach(function (p, k) {
-      var d = km(c[0], c[1], p.ll[0], p.ll[1]); tot += d; c = p.ll;
-      mk[k] = marker(p, k + 1, D.places.indexOf(p));
-      rows += '<li><button onclick="Cities.focus(' + k + ')"><span class="pin sm">' + (k + 1) + '</span><span><b>' + esc(p.n) + '</b><small>' +
-        (k ? '+' : (stay ? 'dall’alloggio ' : 'dal centro ')) + d.toFixed(1) + ' km</small></span></button></li>';
+    plan.d.forEach(function (day, di) {
+      if (sel !== 'all' && sel !== di) return;
+      day.forEach(function (k, pi) { var p = get(k); mk[k] = marker(p, v.indexOf(k) > -1 ? '✓' : pi + 1, S.indexOf(p), '', DAYCOL[di % DAYCOL.length]); });
     });
-    far.forEach(function (p, j) {
-      var k = path.length + j;
-      mk[k] = marker(p, '↗', D.places.indexOf(p), 'far');
-      rows += '<li><button onclick="Cities.focus(' + k + ')"><span class="pin sm far">↗</span><span><b>' + esc(p.n) + '</b><small>Gita fuori città</small></span></button></li>';
+    panel(); routes();
+  }
+  function fit() {
+    var pts = [];
+    plan.d.forEach(function (day, di) { if (sel === 'all' || sel === di) day.forEach(function (k) { pts.push(llOf(k)); }); });
+    if (pts.length > 1) map.fitBounds(pts, { padding: [50, 50], maxZoom: 16 });
+  }
+
+  /* ---------- percorso stradale (dentro l'app) ---------- */
+  function routeUrl(pts) {
+    return 'https://routing.openstreetmap.de/routed-' + (mode === 'car' ? 'car' : 'foot') + '/route/v1/driving/' +
+      pts.map(function (p) { return p[1] + ',' + p[0]; }).join(';') + '?overview=full&geometries=geojson';
+  }
+  function drawRoute(di, ll, dashed) {
+    if (sel !== 'all' && sel !== di) return;
+    L.polyline(ll, { color: DAYCOL[di % DAYCOL.length], weight: 5, opacity: 0.85, dashArray: dashed ? '6 8' : null }).addTo(rlayer);
+  }
+  function routes() {
+    var my = ++rid; RT = {};
+    plan.d.forEach(function (day, di) {
+      var pts = (stay ? [stay.ll] : []).concat(day.map(llOf));
+      if (pts.length < 2) { RT[di] = null; return; }
+      var u = routeUrl(pts);
+      (CACHE[u] ? Promise.resolve(CACHE[u]) : fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.routes || !j.routes[0]) throw new Error('no route');
+        CACHE[u] = j.routes[0]; return j.routes[0];
+      })).then(function (r) {
+        if (my !== rid) return;
+        RT[di] = r; drawRoute(di, r.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }), false); panel();
+      }).catch(function () {
+        if (my !== rid) return;
+        RT[di] = { fail: true }; drawRoute(di, pts, true); panel();
+        if (!warned) { warned = true; toast('Percorso stradale non disponibile: uso la linea d’aria'); }
+      });
     });
-    $('stops').innerHTML = rows;
-    $('total').textContent = 'Percorso: circa ' + tot.toFixed(1) + ' km in linea d’aria. Le strade reali sono più lunghe.';
+  }
+
+  /* ---------- pannello ---------- */
+  function panel() {
+    var v = jget('gaia.visited', {})[id] || [], days = plan.d, html = '', totKm = 0, totMin = 0, real = true;
+    var tabs = '<button class="' + (sel === 'all' ? 'on' : '') + '" onclick="Cities.tab(\'all\')">Tutti</button>';
+    days.forEach(function (_, di) { tabs += '<button class="' + (sel === di ? 'on' : '') + '" onclick="Cities.tab(' + di + ')">G' + (di + 1) + '</button>'; });
+    $('tabs').innerHTML = days.length > 1 ? tabs : '';
+    $('dN').textContent = days.length;
+    $('mFoot').classList.toggle('on', mode === 'foot'); $('mCar').classList.toggle('on', mode === 'car');
     $('stayInfo').textContent = stay ? 'Partenza: ' + stay.n : 'Imposta dove alloggi: ordino le tappe partendo da lì.';
-    $('stayDel').hidden = !saved();
+    $('stayDel').hidden = !jget(stayKey(), null);
+    days.forEach(function (day, di) {
+      if (sel !== 'all' && sel !== di) return;
+      var r = RT[di], rr = r && r.legs ? r : null, prev = start(), dk = 0, col = DAYCOL[di % DAYCOL.length], rows = '';
+      var opts = days.map(function (_, k) { return '<option value="' + k + '"' + (k === di ? ' selected' : '') + '>G' + (k + 1) + '</option>'; }).join('');
+      day.forEach(function (k, pi) {
+        var p = get(k), idx = S.indexOf(p), leg = '';
+        if (rr) { var li = stay ? pi : pi - 1; if (li >= 0 && rr.legs[li]) leg = fmtKm(rr.legs[li].distance / 1000) + ' · ' + fmtMin(rr.legs[li].duration / 60); }
+        else if (stay || pi > 0) { var d0 = km(prev[0], prev[1], p.ll[0], p.ll[1]); dk += d0; leg = '~' + fmtKm(d0) + ' in linea d’aria'; }
+        prev = p.ll;
+        rows += '<li class="stop"><div class="top"><button class="chk" onclick="Cities.vis(' + idx + ')">' + (v.indexOf(k) > -1 ? '☑' : '☐') + '</button>' +
+          '<button class="nm" onclick="Cities.focus(' + idx + ')"><b><span class="dot" style="background:' + col + '"></span> ' + (pi + 1) + '. ' + esc(p.n) + '</b><small>' + leg + '</small></button></div>' +
+          '<div class="ctl"><select onchange="Cities.day(' + idx + ',this.value)">' + opts + '</select><button onclick="Cities.mv(' + idx + ',-1)">↑</button><button onclick="Cities.mv(' + idx + ',1)">↓</button><button onclick="Cities.del(' + idx + ')">✕</button></div></li>';
+      });
+      if (rr) { totKm += rr.distance / 1000; totMin += rr.duration / 60; } else { totKm += dk; real = false; }
+      var head = rr ? fmtKm(rr.distance / 1000) + ' · ' + fmtMin(rr.duration / 60) : (r === undefined ? 'calcolo…' : '~' + fmtKm(dk));
+      html += '<h4><span class="dot" style="background:' + col + '"></span> Giorno ' + (di + 1) + ' · ' + day.length + ' tappe · ' + head + '</h4><ol>' + rows + '</ol>';
+    });
+    var ex = S.filter(function (p) { return plan.x.indexOf(p.n) > -1; });
+    if (ex.length) html += '<h4>Non nel giro</h4><ol>' + ex.map(function (p) { return '<li class="stop off"><div class="top"><button class="nm" onclick="Cities.add(' + S.indexOf(p) + ')"><b>＋ ' + esc(p.n) + '</b></button></div></li>'; }).join('') + '</ol>';
+    $('days').innerHTML = html;
+    $('total').textContent = 'Totale ' + (real ? '' : '~') + fmtKm(totKm) + (real ? ' · ' + fmtMin(totMin) : ' in linea d’aria') + ' · ' + (mode === 'car' ? 'in auto' : 'a piedi');
   }
 
-  function defStay() { var b = D.base; return b ? { n: b.n, ll: b.ll, q: b.q, d: b.d, t: b.t, g: 'Dove alloggi' } : null; }
-  function setStay(s) {
-    save({ n: s.n, ll: s.ll, q: s.q || null });
-    stay = { n: s.n, ll: s.ll, q: s.q || null, g: 'Dove alloggi', d: 'Il tuo alloggio: le tappe sono ordinate partendo da qui.', t: '' };
-    render(); map.panTo(s.ll);
-  }
-
+  /* ---------- azioni ---------- */
   function go(i) {
-    var p = i < 0 ? stay : D.places[i];
+    var p = i < 0 ? stay : S[i];
     var u = 'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=' + (p.q ? encodeURIComponent(p.q) : p.ll[0] + ',' + p.ll[1]);
     if (!navigator.geolocation) { location.href = u; return; }
     navigator.geolocation.getCurrentPosition(
       function (r) { location.href = u + '&origin=' + r.coords.latitude + ',' + r.coords.longitude; },
       function () { location.href = u; }, { timeout: 8000, enableHighAccuracy: true });
   }
-  function focus(k) {
-    var m = mk[k]; if (!m) return;
+  function focus(i) {
+    var m = mk[S[i].n]; if (!m) return;
     map.setView(m.getLatLng(), Math.max(map.getZoom(), 15)); m.openPopup();
     if (innerWidth < 700) $('side').classList.add('closed');
   }
-  // punto blu 2D: la tua posizione
+  function vis(i) {
+    var v = jget('gaia.visited', {}), a = v[id] || [], k = S[i].n, j = a.indexOf(k);
+    if (j > -1) a.splice(j, 1); else a.push(k);
+    v[id] = a; jset('gaia.visited', v); render();
+  }
+  function tab(x) { sel = x; render(); fit(); }
+  function setDays(n) {
+    n = Math.max(1, Math.min(n, 7, included().length));
+    plan.d = Plan.reflow(plan.d, n); sel = 'all'; render();
+  }
+  function setMode(m) { mode = m; jset('gaia.mode', m); render(); }
+  function mv(i, dir) { Plan.move(plan.d, S[i].n, dir); render(); }
+  function day(i, k) { Plan.toDay(plan.d, S[i].n, +k); render(); }
+  function del(i) {
+    var p = S[i];
+    if (p.custom) plan.c = plan.c.filter(function (c) { return c.n !== p.n; }); else plan.x.push(p.n);
+    Plan.remove(plan.d, p.n); render();
+  }
+  function add(i) { plan.x = plan.x.filter(function (k) { return k !== S[i].n; }); render(); }
+  function addCustom(n, ll) {
+    var base = n, k = 2;
+    while (S.some(function (p) { return p.n === n; })) n = base + ' ' + k++;
+    plan.c.push({ n: n, ll: ll, d: 'Tappa aggiunta da te.' });
+    buildS(); Plan.insert(plan.d, n, ll, llOf, start());
+    $('addIn').value = ''; render(); toast('Tappa aggiunta: ' + n);
+  }
+
+  /* ---------- alloggio ---------- */
+  function defStay() { var b = D.base; return b ? { n: b.n, ll: b.ll, q: b.q, d: b.d, t: b.t, g: 'Dove alloggi' } : null; }
+  function setStay(s) {
+    jset(stayKey(), { n: s.n, ll: s.ll, q: s.q || null });
+    stay = { n: s.n, ll: s.ll, q: s.q || null, g: 'Dove alloggi', d: 'Il tuo alloggio: le tappe sono ordinate partendo da qui.', t: '' };
+    reorder(); map.panTo(s.ll);
+  }
+  // posizione attuale: puntino blu 2D
   function setMe(ll) {
     meLL = ll;
     if (!map) return;
@@ -112,29 +209,65 @@ var Cities = (function () {
     else meM = L.circleMarker(ll, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f80ff', fillOpacity: 1, interactive: false }).addTo(map);
   }
 
+  /* ---------- condivisione ---------- */
+  function snapshot() {
+    return { id: id, name: D.name, mode: mode, routes: RT, stay: stay ? { n: stay.n, ll: stay.ll } : null, days: plan.d.map(function (day) { return day.map(get); }) };
+  }
+  function exportState() {
+    return btoa(unescape(encodeURIComponent(JSON.stringify({ n: plan.n, d: plan.d, x: plan.x, c: plan.c, s: stay ? { n: stay.n, ll: stay.ll, q: stay.q } : null }))));
+  }
+  function importState(cid, s) {
+    try {
+      var o = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(s)))));
+      jset('gaia.plan.' + cid, { n: o.n, d: o.d, x: o.x, c: o.c });
+      if (o.s) jset('gaia.stay.' + cid, o.s);
+    } catch (e) {}
+  }
+
   function open(city) {
     id = city.id;
     return fetch(city.data).then(function (r) { return r.json(); }).then(function (d) {
-      D = d;
+      D = d; sel = 'all'; pick = null; warned = false;
       if (!map) {
         map = L.map('map', { zoomControl: false, maxBoundsViscosity: 1 });
         L.control.zoom({ position: 'bottomright' }).addTo(map);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-        layer = L.layerGroup().addTo(map);
+        rlayer = L.layerGroup().addTo(map); layer = L.layerGroup().addTo(map);
+        map.on('click', function (e) { if (pick) { var n = pick; pick = null; addCustom(n, [e.latlng.lat, e.latlng.lng]); } });
         if (meLL) setMe(meLL);
       }
-      var s = saved();
+      var s = jget(stayKey(), null);
       stay = s ? { n: s.n, ll: s.ll, q: s.q, g: 'Dove alloggi', d: 'Il tuo alloggio: le tappe sono ordinate partendo da qui.', t: '' } : defStay();
       if (!s && D.base && D.base.geo) geocode(D.base.geo).then(function (ll) { if (ll && id === city.id && stay) { stay.ll = ll; render(); } });
+      loadPlan();
       map.setMinZoom(d.minZoom || 11); map.setMaxBounds(d.bounds); map.setView(d.center, d.zoom);
       $('sideTitle').textContent = 'Tappe · ' + d.name;
       $('side').classList.toggle('closed', innerWidth < 700);
-      $('stayIn').value = '';
+      $('stayIn').value = ''; $('addBox').hidden = true;
       render();
     });
   }
 
   $('sideBtn').onclick = function () { $('side').classList.toggle('closed'); };
+  $('mFoot').onclick = function () { setMode('foot'); };
+  $('mCar').onclick = function () { setMode('car'); };
+  $('dMinus').onclick = function () { setDays(plan.d.length - 1); };
+  $('dPlus').onclick = function () { setDays(plan.d.length + 1); };
+  $('reord').onclick = function () { reorder(); toast('Tappe riordinate dal percorso più breve'); };
+  $('addBtn').onclick = function () { $('addBox').hidden = !$('addBox').hidden; };
+  $('shareBtn').onclick = function () { Share.menu(); };
+  $('addGo').onclick = function () {
+    var q = $('addIn').value.trim(); if (!q) return;
+    geocode(q + ', ' + D.name, D.bounds).then(function (ll) {
+      if (!ll) { toast('Non trovo questo posto: aggiungi più dettagli o usa la mappa'); return; }
+      addCustom(q, ll);
+    });
+  };
+  $('addMap').onclick = function () {
+    pick = $('addIn').value.trim() || 'La mia tappa';
+    toast('Tocca la mappa dove vuoi la tappa');
+    if (innerWidth < 700) $('side').classList.add('closed');
+  };
   $('stayGo').onclick = function () {
     var q = $('stayIn').value.trim(); if (!q) return;
     $('stayInfo').textContent = 'Cerco…';
@@ -151,7 +284,7 @@ var Cities = (function () {
       setStay({ n: 'La mia posizione', ll: ll });
     }, function () { $('stayInfo').textContent = 'Non riesco a leggere la posizione: controlla i permessi.'; });
   };
-  $('stayDel').onclick = function () { save(null); stay = defStay(); render(); };
+  $('stayDel').onclick = function () { try { localStorage.removeItem(stayKey()); } catch (e) {} stay = defStay(); reorder(); };
 
-  return { open: open, go: go, focus: focus, setMe: setMe };
+  return { open: open, go: go, focus: focus, setMe: setMe, vis: vis, tab: tab, mv: mv, day: day, del: del, add: add, snapshot: snapshot, exportState: exportState, importState: importState };
 })();

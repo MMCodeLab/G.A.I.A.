@@ -1,4 +1,4 @@
-# Gaia (BETA 2)
+# Gaia (BETA 3)
 
 PWA con un globo 3D: scegli un punto e si apre l'itinerario della città più vicina.
 
@@ -6,16 +6,20 @@ PWA con un globo 3D: scegli un punto e si apre l'itinerario della città più vi
 Carica tutto il contenuto di questa cartella nella radice del repository (index.html accanto a .git).
 GitHub: Settings > Pages > branch `main`, cartella `/ (root)`.
 
+## Versioni
+- Radice = ultima versione (BETA 3). Le vecchie sono in `v/beta1/` e `v/beta2/`.
+- Nuova beta (es. BETA 4): copia i file attuali (tranne `v`) in `v/beta3/`, metti i file nuovi nella radice,
+  cambia `version` in `js/config.js` e il nome della cache in `sw.js`, e aggiorna `versions.json`
+  (BETA 4 path "./", BETA 3 path "v/beta3/", ...). In `v/beta3/versions.json` metti i path relativi a quella cartella.
+
 ## Aggiungere una città
 1. Riga in `data/cities.json` (id, name, country, flag, lat, lng, data).
 2. Copia `data/paris.json` in `data/<id>.json`: cambia centro, limiti della mappa e tappe.
 3. Aggiungi `data/<id>.json` all'elenco SHELL in `sw.js`.
+Una tappa con `"far": true` resta fuori dal giro finché non la aggiungi.
 
-## Nuova versione beta (es. BETA 3)
-1. Copia i file attuali (tranne la cartella `v`) in `v/beta2/`.
-2. Metti i file nuovi nella radice, cambia `version` in `js/config.js` e il nome della cache in `sw.js`.
-3. In `versions.json` aggiungi la riga "BETA 3" con path "./" e cambia il path di BETA 2 in "v/beta2/".
-
-## Feedback
-Il pulsante "Invia su GitHub" apre una nuova segnalazione (Issue) nel repository: chi la invia deve avere un account GitHub.
-Per ricevere anche email, scrivi la tua in `js/config.js` (`feedbackEmail`).
+## File
+- `js/plan.js` giorni, ordine e spostamento delle tappe (nessun accesso alla pagina)
+- `js/city.js` mappa, pannello, percorso stradale, alloggio, visitato
+- `js/share.js` immagine "I miei viaggi", PDF, tracciato su Maps, link
+- `js/app.js` globo, elenco, impostazioni

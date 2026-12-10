@@ -64,7 +64,9 @@ function initGlobe() {
 }
 
 function route() {
-  var id = location.hash.slice(1), c = CITIES.filter(function (x) { return x.id === id; })[0];
+  var raw = location.hash.slice(1), id = raw.split('~')[0], st = raw.split('~')[1];
+  if (st) { Cities.importState(id, st); history.replaceState(null, '', location.pathname + '#' + id); toast('Itinerario ricevuto'); }
+  var c = CITIES.filter(function (x) { return x.id === id; })[0];
   if (c) {
     cur = c;
     $('back').textContent = '← Globo · ' + c.name;

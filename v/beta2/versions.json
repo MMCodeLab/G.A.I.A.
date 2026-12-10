@@ -1,0 +1,17 @@
+[
+ {
+  "name": "BETA 3",
+  "path": "../../",
+  "note": "Ultima versione"
+ },
+ {
+  "name": "BETA 2",
+  "path": "./",
+  "note": "Elenco itinerari, alloggio, impostazioni, 9 città"
+ },
+ {
+  "name": "BETA 1",
+  "path": "../beta1/",
+  "note": "Prima versione: globo e Madrid"
+ }
+]

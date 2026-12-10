@@ -1,8 +1,13 @@
 [
  {
-  "name": "BETA 2",
+  "name": "BETA 3",
   "path": "./",
-  "note": "Elenco itinerari, Parigi e Vienna, alloggio e percorso, impostazioni"
+  "note": "Giorni e tappe modificabili, percorso nell’app, visitati e immagine social, PDF e link"
+ },
+ {
+  "name": "BETA 2",
+  "path": "v/beta2/",
+  "note": "Elenco itinerari, alloggio, impostazioni, 9 città"
  },
  {
   "name": "BETA 1",

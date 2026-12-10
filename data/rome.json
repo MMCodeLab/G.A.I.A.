@@ -1,0 +1,121 @@
+{
+ "name": "Roma",
+ "center": [
+  41.8986,
+  12.4768
+ ],
+ "zoom": 13,
+ "minZoom": 11,
+ "bounds": [
+  [
+   41.8,
+   12.35
+  ],
+  [
+   42.0,
+   12.62
+  ]
+ ],
+ "places": [
+  {
+   "n": "Colosseo",
+   "ll": [
+    41.8902,
+    12.4922
+   ],
+   "w": "Colosseum",
+   "d": "L’anfiteatro dei gladiatori, costruito quasi 2000 anni fa.",
+   "t": "Prenota il biglietto: di solito comprende anche Foro e Palatino (verifica)."
+  },
+  {
+   "n": "Foro Romano",
+   "ll": [
+    41.8925,
+    12.4853
+   ],
+   "w": "Roman Forum",
+   "d": "Il centro della Roma antica, tra templi, archi e basiliche.",
+   "t": "C’è poca ombra: porta acqua e cappello."
+  },
+  {
+   "n": "Pantheon",
+   "ll": [
+    41.8986,
+    12.4769
+   ],
+   "w": "Pantheon, Rome",
+   "d": "Tempio romano con la grande cupola e il foro aperto in cima.",
+   "t": "Verifica se serve il biglietto d’ingresso."
+  },
+  {
+   "n": "Fontana di Trevi",
+   "ll": [
+    41.9009,
+    12.4833
+   ],
+   "w": "Trevi Fountain",
+   "d": "La fontana barocca più famosa di Roma.",
+   "t": "Molto affollata: vai presto la mattina o la sera tardi."
+  },
+  {
+   "n": "Piazza Navona",
+   "ll": [
+    41.8992,
+    12.473
+   ],
+   "w": "Piazza Navona",
+   "d": "Piazza barocca con la Fontana dei Quattro Fiumi del Bernini.",
+   "t": "Ottima per una pausa."
+  },
+  {
+   "n": "Piazza di Spagna",
+   "ll": [
+    41.906,
+    12.4828
+   ],
+   "w": "Spanish Steps",
+   "d": "La scalinata di Trinità dei Monti con la fontana della Barcaccia.",
+   "t": "Da qui si sale verso Villa Borghese."
+  },
+  {
+   "n": "Musei Vaticani e San Pietro",
+   "ll": [
+    41.904,
+    12.454
+   ],
+   "w": "Vatican Museums",
+   "d": "I musei con la Cappella Sistina e la basilica di San Pietro, in Città del Vaticano.",
+   "t": "Prenota online. Spalle e ginocchia coperte."
+  },
+  {
+   "n": "Castel Sant’Angelo",
+   "ll": [
+    41.9031,
+    12.4663
+   ],
+   "w": "Castel Sant'Angelo",
+   "d": "Antico mausoleo di Adriano diventato fortezza dei papi, sul Tevere.",
+   "t": "Dalla terrazza si vede San Pietro."
+  },
+  {
+   "n": "Trastevere",
+   "ll": [
+    41.8867,
+    12.4699
+   ],
+   "w": "Trastevere",
+   "d": "Quartiere di viuzze acciottolate, pieno di trattorie.",
+   "t": "Bello per cena."
+  },
+  {
+   "n": "Villa Borghese",
+   "ll": [
+    41.9142,
+    12.4923
+   ],
+   "w": "Villa Borghese",
+   "d": "Grande parco con la Galleria Borghese.",
+   "t": "La galleria richiede la prenotazione."
+  }
+ ]
+}

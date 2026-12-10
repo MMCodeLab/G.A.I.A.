@@ -1,0 +1,211 @@
+{
+ "name": "Madrid",
+ "center": [
+  40.415,
+  -3.7
+ ],
+ "zoom": 13,
+ "minZoom": 11,
+ "bounds": [
+  [
+   40.33,
+   -3.85
+  ],
+  [
+   40.53,
+   -3.3
+  ]
+ ],
+ "base": {
+  "n": "Hotel Porcel Aida",
+  "g": "Dove alloggi",
+  "ll": [
+   40.4607,
+   -3.4789
+  ],
+  "geo": "Hotel Porcel Aida, Avenida de la Constitución 167, Torrejón de Ardoz, Spain",
+  "q": "Hotel Porcel Aida, Avenida de la Constitución 167, Torrejón de Ardoz, Spain",
+  "d": "Il tuo hotel, a Torrejón de Ardoz. Per il centro di Madrid prendi la Cercanías C-2 o C-7 fino ad Atocha (circa 25–30 minuti).",
+  "t": "Controlla l’ultimo treno della sera prima di restare in centro.",
+  "w": ""
+ },
+ "places": [
+  {
+   "n": "El Rastro",
+   "g": "Domenica 7",
+   "ll": [
+    40.4086,
+    -3.7071
+   ],
+   "w": "El Rastro Madrid",
+   "d": "Il mercatino all’aperto più famoso di Madrid, lungo la Ribera de Curtidores: antiquariato, vestiti, oggetti curiosi. Solo domenica e festivi, di mattina fino a metà pomeriggio.",
+   "t": "Attenzione ai borseggiatori. Metro La Latina."
+  },
+  {
+   "n": "Cava Baja (tapas)",
+   "g": "Domenica 7",
+   "ll": [
+    40.4122,
+    -3.7086
+   ],
+   "w": "La Latina Madrid",
+   "d": "La strada delle tapas del quartiere La Latina: una tapa e un bicchiere per volta, di bar in bar.",
+   "t": "La domenica a pranzo è affollata: arriva prima delle 14."
+  },
+  {
+   "n": "Palacio Real",
+   "g": "Domenica 7",
+   "ll": [
+    40.418,
+    -3.7143
+   ],
+   "w": "Royal Palace of Madrid",
+   "d": "La residenza ufficiale dei reali di Spagna: saloni, trono e armeria. Anche la facciata e la piazza sono scenografiche.",
+   "t": "Prenota online; la visita può chiudere per cerimonie."
+  },
+  {
+   "n": "Catedral de la Almudena",
+   "g": "Domenica 7",
+   "ll": [
+    40.4157,
+    -3.7144
+   ],
+   "w": "Almudena Cathedral",
+   "d": "La cattedrale di Madrid, di fronte al Palazzo Reale: facciata neoclassica, interni più moderni, cupola con vista.",
+   "t": "Vicino ci sono i Giardini de Sabatini, gratuiti."
+  },
+  {
+   "n": "Templo de Debod",
+   "g": "Domenica 7",
+   "ll": [
+    40.424,
+    -3.7177
+   ],
+   "w": "Temple of Debod",
+   "d": "Un vero tempio egizio donato alla Spagna negli anni ’60 e ricostruito in un parco. Al tramonto si riflette nello specchio d’acqua.",
+   "t": "Vai verso il tramonto."
+  },
+  {
+   "n": "Plaza de España",
+   "g": "Domenica 7",
+   "ll": [
+    40.4234,
+    -3.7122
+   ],
+   "w": "Plaza de España Madrid",
+   "d": "Piazza con il monumento a Cervantes e Don Chisciotte, tra due grattacieli storici. Da qui parte la Gran Vía.",
+   "t": "Ottima per chiudere la giornata."
+  },
+  {
+   "n": "Puerta del Sol",
+   "g": "Domenica 7",
+   "ll": [
+    40.4169,
+    -3.7035
+   ],
+   "w": "Puerta del Sol",
+   "d": "Il centro di Madrid: l’orologio del Capodanno, l’Orso e il Madroño e il “Kilómetro Cero”.",
+   "t": "Nodo di metro e Cercanías."
+  },
+  {
+   "n": "Plaza Mayor",
+   "g": "Domenica 7",
+   "ll": [
+    40.4155,
+    -3.7074
+   ],
+   "w": "Plaza Mayor Madrid",
+   "d": "La grande piazza porticata del 1600 circa, con affreschi sulle facciate.",
+   "t": "I caffè in piazza costano di più: bevi nelle vie laterali."
+  },
+  {
+   "n": "Mercado de San Miguel",
+   "g": "Domenica 7",
+   "ll": [
+    40.4155,
+    -3.7089
+   ],
+   "w": "Mercado de San Miguel",
+   "d": "Mercato coperto in ferro e vetro con banchi di tapas, pinchos, olive, formaggi e vini.",
+   "t": "Molto turistico: va bene per assaggiare, non per cenare."
+  },
+  {
+   "n": "Chocolatería San Ginés",
+   "g": "Domenica 7",
+   "ll": [
+    40.4166,
+    -3.7068
+   ],
+   "w": "Chocolatería San Ginés",
+   "d": "Dal 1894 serve churros con cioccolata densa.",
+   "t": "Se c’è coda, di solito scorre in fretta."
+  },
+  {
+   "n": "Museo Reina Sofía",
+   "g": "Lunedì 8",
+   "ll": [
+    40.408,
+    -3.6945
+   ],
+   "w": "Museo Reina Sofía",
+   "d": "Arte moderna e contemporanea: il Guernica di Picasso, Dalí, Miró.",
+   "t": "Chiuso il martedì. Cerca le fasce a ingresso gratuito."
+  },
+  {
+   "n": "Museo del Prado",
+   "g": "Lunedì 8",
+   "ll": [
+    40.4138,
+    -3.6921
+   ],
+   "w": "Prado Museum",
+   "d": "Uno dei maggiori musei d’arte d’Europa: Velázquez (Las Meninas), Goya, El Greco, Bosch.",
+   "t": "Prenota online; verifica le fasce serali gratuite."
+  },
+  {
+   "n": "Parque del Retiro",
+   "g": "Lunedì 8",
+   "ll": [
+    40.4152,
+    -3.6819
+   ],
+   "w": "Buen Retiro Park",
+   "d": "Il grande parco di Madrid: lago con barche, Palacio de Cristal, giardini.",
+   "t": "Entra da Puerta de Alcalá."
+  },
+  {
+   "n": "Puerta de Alcalá e Cibeles",
+   "g": "Lunedì 8",
+   "ll": [
+    40.4196,
+    -3.691
+   ],
+   "w": "Puerta de Alcalá Madrid",
+   "d": "Porta monumentale del 1700 e Fontana de Cibeles davanti al Palacio de Cibeles, con belvedere.",
+   "t": "Il belvedere ha un piccolo biglietto: verifica."
+  },
+  {
+   "n": "Gran Vía e Callao",
+   "g": "Lunedì 8",
+   "ll": [
+    40.42,
+    -3.706
+   ],
+   "w": "Gran Vía Madrid",
+   "d": "Il grande viale dei teatri, dei negozi e dei palazzi storici, bella di sera.",
+   "t": "L’8 marzo possono esserci cortei in centro."
+  },
+  {
+   "n": "Alcalá de Henares",
+   "g": "Mercoledì 10",
+   "ll": [
+    40.482,
+    -3.3635
+   ],
+   "w": "Alcalá de Henares",
+   "d": "Città natale di Cervantes e Patrimonio UNESCO: Calle Mayor porticata, Plaza de Cervantes, università storica. A pochi minuti di Cercanías da Torrejón.",
+   "t": "Se il volo è presto, saltala.",
+   "far": true
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "name": "Londra",
+ "center": [
+  51.507,
+  -0.127
+ ],
+ "zoom": 12,
+ "minZoom": 11,
+ "bounds": [
+  [
+   51.4,
+   -0.3
+  ],
+  [
+   51.62,
+   0.05
+  ]
+ ],
+ "places": [
+  {
+   "n": "Big Ben e Westminster",
+   "ll": [
+    51.5007,
+    -0.1246
+   ],
+   "w": "Big Ben",
+   "d": "Il Parlamento britannico con la celebre torre dell’orologio, accanto all’Abbazia di Westminster.",
+   "t": "Foto classica dal Westminster Bridge."
+  },
+  {
+   "n": "Buckingham Palace",
+   "ll": [
+    51.5014,
+    -0.1419
+   ],
+   "w": "Buckingham Palace",
+   "d": "La residenza londinese dei reali. Davanti c’è il cambio della guardia.",
+   "t": "Controlla giorni e orario del cambio della guardia."
+  },
+  {
+   "n": "Hyde Park",
+   "ll": [
+    51.5073,
+    -0.1657
+   ],
+   "w": "Hyde Park, London",
+   "d": "Il grande parco al centro di Londra, con il lago Serpentine e Speakers’ Corner.",
+   "t": "Pausa verde tra una tappa e l’altra."
+  },
+  {
+   "n": "Trafalgar Square",
+   "ll": [
+    51.508,
+    -0.1281
+   ],
+   "w": "Trafalgar Square",
+   "d": "La piazza con la colonna di Nelson e i leoni, davanti alla National Gallery.",
+   "t": "La National Gallery ha l’ingresso gratuito."
+  },
+  {
+   "n": "Covent Garden",
+   "ll": [
+    51.512,
+    -0.1223
+   ],
+   "w": "Covent Garden",
+   "d": "Mercato coperto con negozi, artisti di strada e locali.",
+   "t": "Bello anche la sera."
+  },
+  {
+   "n": "British Museum",
+   "ll": [
+    51.5194,
+    -0.127
+   ],
+   "w": "British Museum",
+   "d": "Uno dei più grandi musei del mondo: Stele di Rosetta, mummie e marmi del Partenone.",
+   "t": "Ingresso gratuito, ma conviene prenotare l’orario."
+  },
+  {
+   "n": "St Paul’s Cathedral",
+   "ll": [
+    51.5138,
+    -0.0984
+   ],
+   "w": "St Paul's Cathedral",
+   "d": "La cattedrale con la grande cupola progettata da Christopher Wren.",
+   "t": "Dalla cupola si vede tutta la città."
+  },
+  {
+   "n": "Borough Market",
+   "ll": [
+    51.5055,
+    -0.091
+   ],
+   "w": "Borough Market",
+   "d": "Storico mercato del cibo vicino al Tamigi.",
+   "t": "Ottimo per pranzare; meglio nei giorni feriali."
+  },
+  {
+   "n": "Torre di Londra e Tower Bridge",
+   "ll": [
+    51.507,
+    -0.076
+   ],
+   "w": "Tower of London",
+   "d": "La fortezza medievale dove si vedono i Gioielli della Corona, accanto al Tower Bridge.",
+   "t": "Prenota online."
+  },
+  {
+   "n": "London Eye",
+   "ll": [
+    51.5033,
+    -0.1195
+   ],
+   "w": "London Eye",
+   "d": "La ruota panoramica sul Tamigi, di fronte al Parlamento.",
+   "t": "Prenota con orario per evitare la coda."
+  }
+ ]
+}

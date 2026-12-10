@@ -1,0 +1,111 @@
+{
+ "name": "New York",
+ "center": [
+  40.745,
+  -73.99
+ ],
+ "zoom": 12,
+ "minZoom": 11,
+ "bounds": [
+  [
+   40.58,
+   -74.1
+  ],
+  [
+   40.92,
+   -73.75
+  ]
+ ],
+ "places": [
+  {
+   "n": "Statua della Libertà",
+   "ll": [
+    40.6892,
+    -74.0445
+   ],
+   "w": "Statue of Liberty",
+   "d": "Il simbolo di New York, su Liberty Island: si raggiunge in traghetto da Battery Park.",
+   "t": "Prenota il traghetto in anticipo."
+  },
+  {
+   "n": "Ponte di Brooklyn",
+   "ll": [
+    40.7061,
+    -73.9969
+   ],
+   "w": "Brooklyn Bridge",
+   "d": "Ponte pedonale e ciclabile del 1883 con vista su Manhattan.",
+   "t": "Attraversalo a piedi verso Brooklyn."
+  },
+  {
+   "n": "One World Trade Center e Memoriale",
+   "ll": [
+    40.7115,
+    -74.0134
+   ],
+   "w": "National September 11 Memorial",
+   "d": "Le due grandi fontane dove sorgevano le Torri Gemelle e il grattacielo One World Trade Center.",
+   "t": "Il memoriale all’aperto è gratuito."
+  },
+  {
+   "n": "High Line",
+   "ll": [
+    40.748,
+    -74.0048
+   ],
+   "w": "High Line",
+   "d": "Parco lineare sopraelevato su una vecchia ferrovia.",
+   "t": "Si cammina da sud a nord, fino a Hudson Yards."
+  },
+  {
+   "n": "Empire State Building",
+   "ll": [
+    40.7484,
+    -73.9857
+   ],
+   "w": "Empire State Building",
+   "d": "Il grattacielo Art Déco del 1931 con terrazze panoramiche.",
+   "t": "Prenota online."
+  },
+  {
+   "n": "Grand Central Terminal",
+   "ll": [
+    40.7527,
+    -73.9772
+   ],
+   "w": "Grand Central Terminal",
+   "d": "La stazione storica con il soffitto stellato.",
+   "t": "Entra anche solo per vedere la sala principale."
+  },
+  {
+   "n": "Times Square",
+   "ll": [
+    40.758,
+    -73.9855
+   ],
+   "w": "Times Square",
+   "d": "L’incrocio dei teatri di Broadway, pieno di schermi luminosi.",
+   "t": "Più bella di sera."
+  },
+  {
+   "n": "Rockefeller Center",
+   "ll": [
+    40.7587,
+    -73.9787
+   ],
+   "w": "Rockefeller Center",
+   "d": "Complesso di grattacieli con la terrazza Top of the Rock.",
+   "t": "Spesso la vista migliore è al tramonto."
+  },
+  {
+   "n": "Central Park",
+   "ll": [
+    40.7739,
+    -73.9712
+   ],
+   "w": "Central Park",
+   "d": "Il grande parco di Manhattan: Bethesda Terrace, il lago e i sentieri.",
+   "t": "È enorme: scegli solo una parte."
+  }
+ ]
+}

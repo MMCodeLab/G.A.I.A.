@@ -25,5 +25,59 @@
   "lat": 48.2082,
   "lng": 16.3738,
   "data": "data/vienna.json"
+ },
+ {
+  "id": "london",
+  "name": "Londra",
+  "country": "Regno Unito",
+  "flag": "🇬🇧",
+  "lat": 51.5074,
+  "lng": -0.1278,
+  "data": "data/london.json"
+ },
+ {
+  "id": "rome",
+  "name": "Roma",
+  "country": "Italia",
+  "flag": "🇮🇹",
+  "lat": 41.9028,
+  "lng": 12.4964,
+  "data": "data/rome.json"
+ },
+ {
+  "id": "tokyo",
+  "name": "Tokyo",
+  "country": "Giappone",
+  "flag": "🇯🇵",
+  "lat": 35.6762,
+  "lng": 139.6503,
+  "data": "data/tokyo.json"
+ },
+ {
+  "id": "newyork",
+  "name": "New York",
+  "country": "Stati Uniti",
+  "flag": "🇺🇸",
+  "lat": 40.7128,
+  "lng": -74.006,
+  "data": "data/newyork.json"
+ },
+ {
+  "id": "cairo",
+  "name": "Il Cairo",
+  "country": "Egitto",
+  "flag": "🇪🇬",
+  "lat": 30.0444,
+  "lng": 31.2357,
+  "data": "data/cairo.json"
+ },
+ {
+  "id": "rio",
+  "name": "Rio de Janeiro",
+  "country": "Brasile",
+  "flag": "🇧🇷",
+  "lat": -22.9068,
+  "lng": -43.1729,
+  "data": "data/rio.json"
  }
 ]
