@@ -58,7 +58,7 @@ var Cities = (function () {
   /* ---------- mappa ---------- */
   function popup(p, i) {
     return '<div class="pop"><img alt="">' + (i < 0 && p.g ? '<div class="g">' + esc(p.g) + '</div>' : '') + '<h3>' + esc(p.n) + '</h3><p>' + esc(p.d || '') +
-      '</p><p class="t">' + esc(p.t || '') + '</p><button onclick="Cities.go(' + i + ')">🚆 Come ci arrivo da dove sono ora</button><small></small></div>';
+      '</p><p class="t">' + esc(p.t || '') + '</p><button onclick="Cities.go(' + i + ')">' + ic('route') + ' Come ci arrivo da dove sono ora</button><small></small></div>';
   }
   function marker(p, label, i, cls, color) {
     var st = color ? ' style="background:' + color + '"' : '';
@@ -78,7 +78,7 @@ var Cities = (function () {
     sync(); jset(planKey(), plan);
     layer.clearLayers(); rlayer.clearLayers(); mk = {};
     var v = jget('gaia.visited', {})[id] || [];
-    if (stay) marker(stay, '🏨', -1, 'stay');
+    if (stay) marker(stay, ic('home'), -1, 'stay');
     plan.d.forEach(function (day, di) {
       if (sel !== 'all' && sel !== di) return;
       day.forEach(function (k, pi) { var p = get(k); mk[k] = marker(p, v.indexOf(k) > -1 ? '✓' : pi + 1, S.indexOf(p), '', DAYCOL[di % DAYCOL.length]); });
@@ -139,16 +139,16 @@ var Cities = (function () {
         if (rr) { var li = stay ? pi : pi - 1; if (li >= 0 && rr.legs[li]) leg = fmtKm(rr.legs[li].distance / 1000) + ' · ' + fmtMin(rr.legs[li].duration / 60); }
         else if (stay || pi > 0) { var d0 = km(prev[0], prev[1], p.ll[0], p.ll[1]); dk += d0; leg = '~' + fmtKm(d0) + ' in linea d’aria'; }
         prev = p.ll;
-        rows += '<li class="stop"><div class="top"><button class="chk" onclick="Cities.vis(' + idx + ')">' + (v.indexOf(k) > -1 ? '☑' : '☐') + '</button>' +
+        rows += '<li class="stop"><div class="top"><button class="chk" onclick="Cities.vis(' + idx + ')">' + ic(v.indexOf(k) > -1 ? 'checkon' : 'checkoff') + '</button>' +
           '<button class="nm" onclick="Cities.focus(' + idx + ')"><b><span class="dot" style="background:' + col + '"></span> ' + (pi + 1) + '. ' + esc(p.n) + '</b><small>' + leg + '</small></button></div>' +
-          '<div class="ctl"><select onchange="Cities.day(' + idx + ',this.value)">' + opts + '</select><button onclick="Cities.mv(' + idx + ',-1)">↑</button><button onclick="Cities.mv(' + idx + ',1)">↓</button><button onclick="Cities.del(' + idx + ')">✕</button></div></li>';
+          '<div class="ctl"><select onchange="Cities.day(' + idx + ',this.value)">' + opts + '</select><button onclick="Cities.mv(' + idx + ',-1)">' + ic('up') + '</button><button onclick="Cities.mv(' + idx + ',1)">' + ic('down') + '</button><button onclick="Cities.del(' + idx + ')">' + ic('x') + '</button></div></li>';
       });
       if (rr) { totKm += rr.distance / 1000; totMin += rr.duration / 60; } else { totKm += dk; real = false; }
       var head = rr ? fmtKm(rr.distance / 1000) + ' · ' + fmtMin(rr.duration / 60) : (r === undefined ? 'calcolo…' : '~' + fmtKm(dk));
       html += '<h4><span class="dot" style="background:' + col + '"></span> Giorno ' + (di + 1) + ' · ' + day.length + ' tappe · ' + head + '</h4><ol>' + rows + '</ol>';
     });
     var ex = S.filter(function (p) { return plan.x.indexOf(p.n) > -1; });
-    if (ex.length) html += '<h4>Non nel giro</h4><ol>' + ex.map(function (p) { return '<li class="stop off"><div class="top"><button class="nm" onclick="Cities.add(' + S.indexOf(p) + ')"><b>＋ ' + esc(p.n) + '</b></button></div></li>'; }).join('') + '</ol>';
+    if (ex.length) html += '<h4>Non nel giro</h4><ol>' + ex.map(function (p) { return '<li class="stop off"><div class="top"><button class="nm" onclick="Cities.add(' + S.indexOf(p) + ')"><b>' + ic('plus') + ' ' + esc(p.n) + '</b></button></div></li>'; }).join('') + '</ol>';
     $('days').innerHTML = html;
     $('total').textContent = 'Totale ' + (real ? '' : '~') + fmtKm(totKm) + (real ? ' · ' + fmtMin(totMin) : ' in linea d’aria') + ' · ' + (mode === 'car' ? 'in auto' : 'a piedi');
   }
@@ -165,7 +165,7 @@ var Cities = (function () {
   function focus(i) {
     var m = mk[S[i].n]; if (!m) return;
     map.setView(m.getLatLng(), Math.max(map.getZoom(), 15)); m.openPopup();
-    if (innerWidth < 700) $('side').classList.add('closed');
+    if (mob()) sheet('peek');
   }
   function vis(i) {
     var v = jget('gaia.visited', {}), a = v[id] || [], k = S[i].n, j = a.indexOf(k);
@@ -224,6 +224,48 @@ var Cities = (function () {
     } catch (e) {}
   }
 
+  /* ---------- tipo di mappa ---------- */
+  var tile, base = 'std';
+  var BASES = {
+    std: { n: 'Standard', u: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', o: { maxZoom: 19, attribution: '© OpenStreetMap' } },
+    relief: { n: 'Rilievo', u: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', o: { maxZoom: 19, maxNativeZoom: 17, subdomains: 'abc', attribution: '© OpenStreetMap, © OpenTopoMap (CC-BY-SA)' } },
+    sat: { n: 'Satellite', u: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', o: { maxZoom: 19, attribution: 'Tiles © Esri' } },
+    light: { n: 'Chiara', u: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', o: { maxZoom: 20, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' } },
+    dark: { n: 'Scura', u: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', o: { maxZoom: 20, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' } }
+  };
+  function drawMaps() {
+    $('mapList').innerHTML = Object.keys(BASES).map(function (k) {
+      return '<button class="cell' + (k === base ? ' on' : '') + '" onclick="Cities.setBase(\'' + k + '\')"><span>' + BASES[k].n + '</span>' + (k === base ? ic('checkon') : '') + '</button>';
+    }).join('');
+  }
+  function setBase(k) {
+    if (!BASES[k]) k = 'std';
+    jset('gaia.base', k); base = k;
+    if (map) { if (tile) map.removeLayer(tile); tile = L.tileLayer(BASES[k].u, BASES[k].o).addTo(map); tile.bringToBack(); }
+    drawMaps(); $('maps').hidden = true;
+    if ($('setMap')) $('setMap').value = k;
+  }
+  function locate() { if (meLL && map) map.setView(meLL, 16); }
+
+  /* ---------- pannello: sheet in basso su telefono ---------- */
+  function mob() { return innerWidth < 700; }
+  function sheet(st) {
+    var s = $('side'); s.classList.remove('sh-peek', 'sh-half', 'sh-full'); s.classList.add('sh-' + st); s.dataset.st = st;
+  }
+  (function () {
+    var g = $('grab'), s = $('side'), y0, base0, drag = false;
+    function at(st) { return st === 'full' ? 0 : st === 'half' ? innerHeight * 0.42 : s.offsetHeight - 130; }
+    g.addEventListener('pointerdown', function (e) { drag = true; y0 = e.clientY; base0 = at(s.dataset.st || 'peek'); s.style.transition = 'none'; g.setPointerCapture(e.pointerId); });
+    g.addEventListener('pointermove', function (e) { if (drag) s.style.transform = 'translateY(' + Math.max(0, base0 + e.clientY - y0) + 'px)'; });
+    function end(e) {
+      if (!drag) return; drag = false;
+      var y = Math.max(0, base0 + e.clientY - y0); s.style.transition = ''; s.style.transform = '';
+      var best = ['full', 'half', 'peek'].sort(function (a, b) { return Math.abs(at(a) - y) - Math.abs(at(b) - y); })[0];
+      sheet(Math.abs(e.clientY - y0) < 6 ? (s.dataset.st === 'peek' ? 'half' : 'peek') : best);
+    }
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  })();
+
   function open(city) {
     id = city.id;
     return fetch(city.data).then(function (r) { return r.json(); }).then(function (d) {
@@ -231,9 +273,9 @@ var Cities = (function () {
       if (!map) {
         map = L.map('map', { zoomControl: false, maxBoundsViscosity: 1 });
         L.control.zoom({ position: 'bottomright' }).addTo(map);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+        setBase(jget('gaia.base', 'std'));
         rlayer = L.layerGroup().addTo(map); layer = L.layerGroup().addTo(map);
-        map.on('click', function (e) { if (pick) { var n = pick; pick = null; addCustom(n, [e.latlng.lat, e.latlng.lng]); } });
+        map.on('click', function (e) { $('maps').hidden = true; if (pick) { var n = pick; pick = null; addCustom(n, [e.latlng.lat, e.latlng.lng]); } });
         if (meLL) setMe(meLL);
       }
       var s = jget(stayKey(), null);
@@ -242,13 +284,14 @@ var Cities = (function () {
       loadPlan();
       map.setMinZoom(d.minZoom || 11); map.setMaxBounds(d.bounds); map.setView(d.center, d.zoom);
       $('sideTitle').textContent = 'Tappe · ' + d.name;
-      $('side').classList.toggle('closed', innerWidth < 700);
+      $('side').classList.remove('closed'); if (mob()) sheet('peek');
       $('stayIn').value = ''; $('addBox').hidden = true;
       render();
     });
   }
 
-  $('sideBtn').onclick = function () { $('side').classList.toggle('closed'); };
+  $('sideBtn').onclick = function () { if (mob()) sheet($('side').dataset.st === 'peek' ? 'half' : 'peek'); else $('side').classList.toggle('closed'); };
+  $('layersBtn').onclick = function () { $('maps').hidden = !$('maps').hidden; };
   $('mFoot').onclick = function () { setMode('foot'); };
   $('mCar').onclick = function () { setMode('car'); };
   $('dMinus').onclick = function () { setDays(plan.d.length - 1); };
@@ -266,7 +309,7 @@ var Cities = (function () {
   $('addMap').onclick = function () {
     pick = $('addIn').value.trim() || 'La mia tappa';
     toast('Tocca la mappa dove vuoi la tappa');
-    if (innerWidth < 700) $('side').classList.add('closed');
+    if (mob()) sheet('peek');
   };
   $('stayGo').onclick = function () {
     var q = $('stayIn').value.trim(); if (!q) return;
@@ -286,5 +329,5 @@ var Cities = (function () {
   };
   $('stayDel').onclick = function () { try { localStorage.removeItem(stayKey()); } catch (e) {} stay = defStay(); reorder(); };
 
-  return { open: open, go: go, focus: focus, setMe: setMe, vis: vis, tab: tab, mv: mv, day: day, del: del, add: add, snapshot: snapshot, exportState: exportState, importState: importState };
+  return { open: open, setBase: setBase, locate: locate, go: go, focus: focus, setMe: setMe, vis: vis, tab: tab, mv: mv, day: day, del: del, add: add, snapshot: snapshot, exportState: exportState, importState: importState };
 })();

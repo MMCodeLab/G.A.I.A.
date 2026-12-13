@@ -1,0 +1,111 @@
+{
+ "name": "Rio de Janeiro",
+ "center": [
+  -22.96,
+  -43.2
+ ],
+ "zoom": 12,
+ "minZoom": 11,
+ "bounds": [
+  [
+   -23.08,
+   -43.45
+  ],
+  [
+   -22.8,
+   -43.1
+  ]
+ ],
+ "places": [
+  {
+   "n": "Cristo Redentore",
+   "ll": [
+    -22.9519,
+    -43.2105
+   ],
+   "w": "Christ the Redeemer (statue)",
+   "d": "La statua di 30 metri sul Corcovado, con vista su tutta la città.",
+   "t": "Prenota la salita. Meglio con il cielo sereno."
+  },
+  {
+   "n": "Pão de Açúcar",
+   "ll": [
+    -22.9496,
+    -43.1547
+   ],
+   "w": "Sugarloaf Mountain",
+   "d": "La roccia sul mare, raggiunta con due funivie.",
+   "t": "Vai verso il tramonto."
+  },
+  {
+   "n": "Copacabana",
+   "ll": [
+    -22.9711,
+    -43.1822
+   ],
+   "w": "Copacabana, Rio de Janeiro",
+   "d": "La spiaggia più famosa del Brasile, con il lungomare a onde.",
+   "t": "Non lasciare oggetti incustoditi."
+  },
+  {
+   "n": "Ipanema e Arpoador",
+   "ll": [
+    -22.9892,
+    -43.192
+   ],
+   "w": "Ipanema",
+   "d": "La spiaggia di Ipanema e la roccia di Arpoador, famosa per il tramonto.",
+   "t": "Il tramonto da Arpoador è molto atteso."
+  },
+  {
+   "n": "Escadaria Selarón e Lapa",
+   "ll": [
+    -22.9154,
+    -43.1792
+   ],
+   "w": "Escadaria Selarón",
+   "d": "La scalinata colorata decorata con piastrelle di tutto il mondo, vicino agli archi della Lapa.",
+   "t": "Evita di restare in zona da solo la sera."
+  },
+  {
+   "n": "Parque Lage",
+   "ll": [
+    -22.9608,
+    -43.2111
+   ],
+   "w": "Parque Lage",
+   "d": "Parco con villa e caffè, ai piedi del Corcovado.",
+   "t": "Verifica gli orari di apertura."
+  },
+  {
+   "n": "Giardino Botanico",
+   "ll": [
+    -22.9675,
+    -43.224
+   ],
+   "w": "Rio de Janeiro Botanical Garden",
+   "d": "Giardino tropicale con il viale di palme imperiali.",
+   "t": "È vicino al Parque Lage."
+  },
+  {
+   "n": "Museu do Amanhã",
+   "ll": [
+    -22.8943,
+    -43.1799
+   ],
+   "w": "Museum of Tomorrow",
+   "d": "Il museo della scienza e del futuro, nella zona del porto.",
+   "t": "Verifica i giorni di chiusura."
+  },
+  {
+   "n": "Maracanã",
+   "ll": [
+    -22.9122,
+    -43.2302
+   ],
+   "w": "Maracanã Stadium",
+   "d": "Il grande stadio del calcio, simbolo del Brasile.",
+   "t": "Ci sono visite guidate quando non c’è una partita."
+  }
+ ]
+}

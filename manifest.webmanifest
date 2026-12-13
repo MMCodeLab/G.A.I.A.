@@ -1,12 +1,12 @@
 {
- "name": "Gaia",
+ "name": "G.A.I.A. - Global Atlas of Itineraries and Adventures",
  "short_name": "Gaia",
- "description": "Gaia: itinerari per le capitali del mondo, scelti da un globo 3D",
+ "description": "Itinerari per le capitali del mondo, scelti da un globo 3D",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#000000",
- "theme_color": "#0b1220",
+ "theme_color": "#000000",
  "lang": "it",
  "icons": [
   {

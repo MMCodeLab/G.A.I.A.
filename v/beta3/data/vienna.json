@@ -1,0 +1,131 @@
+{
+ "name": "Vienna",
+ "center": [
+  48.208,
+  16.37
+ ],
+ "zoom": 13,
+ "minZoom": 11,
+ "bounds": [
+  [
+   48.12,
+   16.2
+  ],
+  [
+   48.3,
+   16.55
+  ]
+ ],
+ "places": [
+  {
+   "n": "Stephansdom",
+   "ll": [
+    48.2086,
+    16.3733
+   ],
+   "w": "St. Stephen's Cathedral, Vienna",
+   "d": "La cattedrale gotica al centro di Vienna, con il tetto di tegole colorate e la torre sud alta 136 metri.",
+   "t": "Si può salire sulla torre per la vista."
+  },
+  {
+   "n": "Graben e Peterskirche",
+   "ll": [
+    48.2087,
+    16.3694
+   ],
+   "w": "Graben, Vienna",
+   "d": "Elegante via pedonale con la Colonna della Peste e la chiesa barocca di San Pietro.",
+   "t": "Perfetta per una passeggiata tra negozi e caffè."
+  },
+  {
+   "n": "Hofburg",
+   "ll": [
+    48.2065,
+    16.3656
+   ],
+   "w": "Hofburg",
+   "d": "Il palazzo imperiale degli Asburgo, con piazze, musei e la Scuola di Equitazione Spagnola.",
+   "t": "Verifica gli orari delle visite."
+  },
+  {
+   "n": "Opera di Stato",
+   "ll": [
+    48.2031,
+    16.3693
+   ],
+   "w": "Vienna State Opera",
+   "d": "Il teatro dell’opera più famoso della città, sulla Ringstrasse.",
+   "t": "Se non hai i biglietti, controlla le visite guidate."
+  },
+  {
+   "n": "MuseumsQuartier",
+   "ll": [
+    48.2035,
+    16.3589
+   ],
+   "w": "MuseumsQuartier",
+   "d": "Grande area culturale con musei e un cortile con panche colorate dove ci si ferma a riposare.",
+   "t": "Vicino c’è anche il Museo di Storia dell’Arte."
+  },
+  {
+   "n": "Rathaus",
+   "ll": [
+    48.2108,
+    16.3578
+   ],
+   "w": "Vienna City Hall",
+   "d": "Il municipio neogotico, davanti a un parco e vicino al Burgtheater e all’università.",
+   "t": "Bello con la luce della sera."
+  },
+  {
+   "n": "Karlskirche",
+   "ll": [
+    48.1985,
+    16.3719
+   ],
+   "w": "Karlskirche",
+   "d": "Chiesa barocca con grande cupola e due colonne decorate.",
+   "t": "Dal laghetto davanti si vede riflessa."
+  },
+  {
+   "n": "Naschmarkt",
+   "ll": [
+    48.1983,
+    16.3633
+   ],
+   "w": "Naschmarkt",
+   "d": "Il mercato più celebre di Vienna, con banchi di spezie, frutta e ristorantini.",
+   "t": "Il sabato c’è anche il mercato delle pulci."
+  },
+  {
+   "n": "Belvedere",
+   "ll": [
+    48.1915,
+    16.3808
+   ],
+   "w": "Belvedere, Vienna",
+   "d": "Palazzo barocco con giardini e le opere di Klimt, compreso Il bacio.",
+   "t": "Prenota online."
+  },
+  {
+   "n": "Palazzo di Schönbrunn",
+   "ll": [
+    48.1845,
+    16.3122
+   ],
+   "w": "Schönbrunn Palace",
+   "d": "La residenza estiva degli Asburgo, con giardini, labirinto e la Gloriette con vista.",
+   "t": "Si raggiunge con la metro U4. Lascia mezza giornata."
+  },
+  {
+   "n": "Prater e Riesenrad",
+   "ll": [
+    48.2166,
+    16.3959
+   ],
+   "w": "Wiener Riesenrad",
+   "d": "Il parco divertimenti storico con la grande ruota panoramica del 1897.",
+   "t": "Meglio al tramonto."
+  }
+ ]
+}

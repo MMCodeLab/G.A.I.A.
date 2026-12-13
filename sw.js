@@ -1,4 +1,4 @@
-var C = 'gaia-beta3';
+var C = 'gaia-beta4';
 var SHELL = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/app.js', 'js/city.js', 'js/plan.js', 'js/share.js', 'data/cities.json', 'data/madrid.json', 'data/paris.json', 'data/vienna.json', 'data/london.json', 'data/rome.json', 'data/tokyo.json', 'data/newyork.json', 'data/cairo.json', 'data/rio.json', 'versions.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 var CDN = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 

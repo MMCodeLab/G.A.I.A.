@@ -1,0 +1,131 @@
+{
+ "name": "Tokyo",
+ "center": [
+  35.68,
+  139.73
+ ],
+ "zoom": 12,
+ "minZoom": 11,
+ "bounds": [
+  [
+   35.55,
+   139.55
+  ],
+  [
+   35.82,
+   139.9
+  ]
+ ],
+ "places": [
+  {
+   "n": "Senso-ji",
+   "ll": [
+    35.7148,
+    139.7967
+   ],
+   "w": "Senso-ji",
+   "d": "Il tempio più antico di Tokyo, nel quartiere di Asakusa, con la porta Kaminarimon.",
+   "t": "Vai presto per evitare la folla."
+  },
+  {
+   "n": "Tokyo Skytree",
+   "ll": [
+    35.7101,
+    139.8107
+   ],
+   "w": "Tokyo Skytree",
+   "d": "La torre più alta del Giappone, 634 metri, con piattaforme panoramiche.",
+   "t": "Prenota online per evitare la coda."
+  },
+  {
+   "n": "Parco di Ueno",
+   "ll": [
+    35.7147,
+    139.7733
+   ],
+   "w": "Ueno Park",
+   "d": "Grande parco con musei e templi, famoso per i ciliegi in fiore a fine marzo e inizio aprile.",
+   "t": "La fioritura cambia ogni anno: verifica le previsioni."
+  },
+  {
+   "n": "Akihabara",
+   "ll": [
+    35.6984,
+    139.7731
+   ],
+   "w": "Akihabara",
+   "d": "Il quartiere dell’elettronica, dei manga e dei videogiochi.",
+   "t": "Molti negozi hanno più piani."
+  },
+  {
+   "n": "Palazzo Imperiale",
+   "ll": [
+    35.6852,
+    139.7528
+   ],
+   "w": "Tokyo Imperial Palace",
+   "d": "La residenza dell’imperatore, circondata da fossati e giardini.",
+   "t": "I giardini esterni si visitano liberamente."
+  },
+  {
+   "n": "Tsukiji Outer Market",
+   "ll": [
+    35.6655,
+    139.7707
+   ],
+   "w": "Tsukiji fish market",
+   "d": "Mercato esterno con banchi di pesce e street food.",
+   "t": "Vai la mattina: molti banchi chiudono a metà giornata."
+  },
+  {
+   "n": "Tokyo Tower",
+   "ll": [
+    35.6586,
+    139.7454
+   ],
+   "w": "Tokyo Tower",
+   "d": "La torre rossa ispirata alla Torre Eiffel.",
+   "t": "Bella anche illuminata, la sera."
+  },
+  {
+   "n": "Meiji Jingu",
+   "ll": [
+    35.6764,
+    139.6993
+   ],
+   "w": "Meiji Shrine",
+   "d": "Santuario shintoista in un bosco, in pieno centro.",
+   "t": "Si arriva a piedi da Harajuku."
+  },
+  {
+   "n": "Takeshita Street",
+   "ll": [
+    35.6702,
+    139.7027
+   ],
+   "w": "Takeshita Street",
+   "d": "Via di Harajuku con negozi di moda e dolci colorati.",
+   "t": "Molto affollata nei fine settimana."
+  },
+  {
+   "n": "Shibuya Crossing",
+   "ll": [
+    35.6595,
+    139.7005
+   ],
+   "w": "Shibuya Crossing",
+   "d": "L’incrocio pedonale più famoso del mondo.",
+   "t": "Guardalo dall’alto da un edificio vicino."
+  },
+  {
+   "n": "Shinjuku e Municipio",
+   "ll": [
+    35.6896,
+    139.6921
+   ],
+   "w": "Tokyo Metropolitan Government Building",
+   "d": "I grattacieli di Shinjuku: il Municipio metropolitano ha un belvedere gratuito.",
+   "t": "Verifica orari e giorni di chiusura."
+  }
+ ]
+}

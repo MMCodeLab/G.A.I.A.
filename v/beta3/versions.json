@@ -1,0 +1,22 @@
+[
+ {
+  "name": "BETA 4",
+  "path": "../../",
+  "note": "Grafica Apple, introduzione, tipi di mappa, privacy"
+ },
+ {
+  "name": "BETA 3",
+  "path": "./",
+  "note": "Giorni, percorso nell’app, visitati, PDF e link"
+ },
+ {
+  "name": "BETA 2",
+  "path": "../beta2/",
+  "note": "Elenco itinerari, alloggio, impostazioni, 9 città"
+ },
+ {
+  "name": "BETA 1",
+  "path": "../beta1/",
+  "note": "Prima versione: globo e Madrid"
+ }
+]

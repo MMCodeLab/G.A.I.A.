@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gaia</title>
-<meta name="theme-color" content="#0b1220">
+<title>G.A.I.A.</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="G.A.I.A.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -12,7 +15,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header id="top"><h1>🌍 Gaia</h1><button id="ver" class="beta"></button><button id="trophy" aria-label="I miei viaggi">🏅</button><button id="gear" aria-label="Impostazioni">⚙️</button></header>
+<header id="top"><div class="brand"><img src="icons/icon-192.png" alt=""><h1>G.A.I.A.</h1></div><button id="ver" class="tag"></button></header>
 
 <section id="home" class="view">
   <div id="globe"></div>
@@ -21,43 +24,106 @@
 </section>
 
 <section id="city" class="view off">
-  <button id="back" class="pill">← Globo</button>
-  <button id="sideBtn" class="pill">☰ Tappe</button>
+  <button id="back" class="glass pill"><i data-ic="chev-l"></i>Globo</button>
   <div id="map"></div>
-  <aside id="side" class="glass closed">
-    <h2 id="sideTitle">Tappe</h2>
-    <div class="stay">
-      <input id="stayIn" placeholder="Dove alloggi? (indirizzo o hotel)">
-      <div class="row"><button id="stayGo">Imposta</button><button id="stayMe">Uso la mia posizione</button><button id="stayDel" hidden>Togli</button></div>
-      <p id="stayInfo" class="mu"></p>
+  <aside id="side" class="glass sh-peek">
+    <div id="grab"><i></i></div>
+    <div id="sideIn">
+      <h2 id="sideTitle">Tappe</h2>
+      <div class="group"><div class="cell col">
+        <input id="stayIn" placeholder="Dove alloggi? Indirizzo o hotel">
+        <div class="btns2"><button class="btn sm" id="stayGo">Imposta</button><button class="btn sm sec" id="stayMe">Uso la mia posizione</button><button class="btn sm sec" id="stayDel" hidden>Togli</button></div>
+        <p id="stayInfo" class="foot"></p>
+      </div></div>
+      <div class="seg"><button id="mFoot">A piedi</button><button id="mCar">In auto</button></div>
+      <div class="cell plain"><span>Giorni</span><span class="step"><button id="dMinus" data-ic="minus"></button><b id="dN">1</b><button id="dPlus" data-ic="plus"></button></span><button class="btn sm sec" id="reord">Riordina</button></div>
+      <div id="tabs" class="seg"></div>
+      <div id="days"></div>
+      <div class="btns2"><button class="btn sm sec" id="addBtn"><i data-ic="plus"></i>Tappa</button><button class="btn sm" id="shareBtn"><i data-ic="share"></i>Condividi</button></div>
+      <div id="addBox" hidden><div class="group"><div class="cell col"><input id="addIn" placeholder="Nome o indirizzo della tappa"><div class="btns2"><button class="btn sm" id="addGo">Cerca e aggiungi</button><button class="btn sm sec" id="addMap">Scegli sulla mappa</button></div></div></div></div>
+      <p id="total" class="foot"></p>
     </div>
-    <div class="row"><button id="mFoot">🚶 A piedi</button><button id="mCar">🚗 In auto</button></div>
-    <div class="row"><span class="mu">Giorni</span><button id="dMinus">−</button><b id="dN">1</b><button id="dPlus">＋</button><button id="reord">Riordina</button></div>
-    <div id="tabs" class="row"></div>
-    <div id="days"></div>
-    <div class="row"><button id="addBtn">＋ Tappa</button><button id="shareBtn">⤴ Condividi</button></div>
-    <div id="addBox" hidden><input id="addIn" placeholder="Nome o indirizzo della tappa"><div class="row"><button id="addGo">Cerca e aggiungi</button><button id="addMap">Scegli sulla mappa</button></div></div>
-    <p id="total" class="mu"></p>
   </aside>
 </section>
 
-<div id="settings" class="modal" hidden>
-  <div class="sheet glass">
-    <button id="close" aria-label="Chiudi">✕</button>
-    <h2>Impostazioni</h2>
-    <h3>Versioni</h3><div id="vers"></div>
+<div id="fab"><button id="loc" class="glass circle" aria-label="La mia posizione" data-ic="locate"></button><button id="layersBtn" class="glass circle cityonly" aria-label="Tipo di mappa" data-ic="layers"></button><button id="sideBtn" class="glass circle cityonly" aria-label="Tappe" data-ic="list"></button></div>
+<div id="maps" class="glass" hidden><div id="mapList"></div></div>
+
+<nav id="bar" class="glass"><button id="tabGlobe" class="on"><i data-ic="globe"></i>Globo</button><button id="trophy"><i data-ic="medal"></i>Viaggi</button><button id="gear"><i data-ic="sliders"></i>Impostazioni</button></nav>
+
+<div id="geoCard" class="glass" hidden><div><b>Attivare la posizione?</b><span>Per vederti sulla mappa.</span></div><button class="btn sm" id="gcYes">Attiva</button><button class="btn sm sec" id="gcNo">Non ora</button></div>
+
+<div id="settings" class="modal" hidden><div class="sheet">
+  <div class="sheet-h"><button id="setBack" class="back" hidden><i data-ic="chev-l"></i>Indietro</button><h2 id="setT">Impostazioni</h2><button class="x" data-ic="x" aria-label="Chiudi"></button></div>
+  <div id="pMain" class="pane">
+    <div class="group">
+      <button class="cell" id="cVer"><span>Versione</span><span class="val" id="verVal"></span><i class="chev" data-ic="chev-r"></i></button>
+      <div class="cell"><span>Mappa predefinita</span><select id="setMap"></select></div>
+      <button class="cell" id="cGeo"><span>Posizione</span><span class="val" id="geoVal"></span></button>
+    </div>
+    <div class="group">
+      <button class="cell" id="cPriv"><i data-ic="shield"></i><span>Privacy</span><i class="chev" data-ic="chev-r"></i></button>
+      <button class="cell" id="cCook"><i data-ic="info"></i><span>Cookie</span><i class="chev" data-ic="chev-r"></i></button>
+      <button class="cell" id="cIntro"><i data-ic="globe"></i><span>Rivedi l’introduzione</span><i class="chev" data-ic="chev-r"></i></button>
+    </div>
     <h3>Feedback</h3>
-    <textarea id="fb" placeholder="Cosa non funziona? Cosa vorresti?"></textarea>
-    <div class="row"><button id="fbGit">Invia su GitHub</button><button id="fbMail" hidden>Invia via email</button></div>
-    <p class="mu" id="about"></p>
+    <div class="group"><div class="cell col"><textarea id="fb" placeholder="Cosa non funziona? Cosa vorresti?"></textarea></div></div>
+    <div class="btns2"><button class="btn" id="fbGit">Invia su GitHub</button><button class="btn sec" id="fbMail" hidden>Invia via email</button></div>
+    <p class="foot">Su GitHub la segnalazione è pubblica e serve un account.</p>
+    <div class="group"><button class="cell danger" id="wipe"><i data-ic="trash"></i><span>Cancella i miei dati</span></button></div>
+    <p class="foot" id="about"></p>
   </div>
+  <div id="pVer" class="pane" hidden><div class="group" id="vers"></div></div>
+  <div id="pPriv" class="pane text" hidden>
+    <p><b>Cosa resta sul tuo dispositivo.</b> Itinerari, tappe visitate, alloggio, giorni e preferenze (tipo di mappa, a piedi o in auto, scelta sulla posizione) sono salvati solo nel tuo browser. Non ci sono account e non li riceviamo.</p>
+    <p><b>Posizione.</b> È usata solo sul tuo dispositivo per mostrarti sulla mappa. Se tocchi “Come ci arrivo”, passa a Google Maps. Per disegnare il percorso, le coordinate di alloggio e tappe sono inviate al servizio di routing di OpenStreetMap (routing.openstreetmap.de): la tua posizione attuale no.</p>
+    <p><b>Servizi esterni.</b> Mappe (OpenStreetMap, OpenTopoMap, Esri, CARTO), ricerca indirizzi (Nominatim), foto (Wikipedia) e librerie (cdnjs, jsDelivr, unpkg) ricevono la tua richiesta e il tuo indirizzo IP, come per ogni sito. Il sito è ospitato su GitHub Pages.</p>
+    <p><b>Feedback.</b> Se lo invii su GitHub, il testo diventa una segnalazione pubblica.</p>
+    <p><b>Nessun tracciamento.</b> Niente pubblicità, niente analytics, niente profilazione.</p>
+    <p><b>Controllo.</b> Con “Cancella i miei dati” elimini tutto ciò che Gaia ha salvato su questo dispositivo.</p>
+  </div>
+  <div id="pCook" class="pane text" hidden>
+    <p>G.A.I.A. <b>non usa cookie di tracciamento né pubblicitari</b>.</p>
+    <p>Per funzionare salva alcune scelte nell’archivio locale del browser (localStorage), che serve a ricordare itinerari, tappe e preferenze. È un dato tecnico e non viene inviato a nessuno.</p>
+    <p>I servizi esterni elencati nella Privacy possono registrare l’indirizzo IP delle richieste. Puoi cancellare i dati salvati in qualsiasi momento dalle impostazioni o dal browser.</p>
+  </div>
+</div></div>
+
+<div id="stats" class="modal" hidden><div class="sheet">
+  <div class="sheet-h"><h2>I miei viaggi</h2><button class="x" data-ic="x" aria-label="Chiudi"></button></div>
+  <div id="statsNum"></div><canvas id="card" width="1080" height="1920"></canvas>
+  <div class="btns2"><button class="btn" id="imgShare">Condividi immagine</button><button class="btn sec" id="imgSave">Salva</button></div>
+  <p id="statsList" class="foot"></p>
+</div></div>
+
+<div id="share" class="modal" hidden><div class="sheet">
+  <div class="sheet-h"><h2>Condividi</h2><button class="x" data-ic="x" aria-label="Chiudi"></button></div>
+  <div class="group"><div class="cell"><span>Giorno per il tracciato</span><select id="shDay"></select></div></div>
+  <div class="group">
+    <button class="cell" id="shPdf"><i data-ic="file"></i><span>PDF dell’itinerario</span><i class="chev" data-ic="chev-r"></i></button>
+    <button class="cell" id="shMaps"><i data-ic="route"></i><span>Tracciato su Maps</span><i class="chev" data-ic="chev-r"></i></button>
+    <button class="cell" id="shLink"><i data-ic="link"></i><span>Link di Gaia</span><i class="chev" data-ic="chev-r"></i></button>
+  </div>
+  <p class="foot">PDF con una pagina per giorno. Il link apre questo itinerario nell’app.</p>
+</div></div>
+
+<div id="intro" class="screen" hidden>
+  <div class="step"><img class="logo" src="icons/icon-192.png" alt=""><h1>G.A.I.A.</h1><p class="sub">Global Atlas of Itineraries and Adventures</p>
+    <ul class="feat">
+      <li><i data-ic="globe"></i><div><b>Scegli dal globo</b><span>Ruota il mondo e tocca un punto: si apre l’itinerario più vicino.</span></div></li>
+      <li><i data-ic="map"></i><div><b>Itinerari pronti</b><span>Tappe, foto e descrizioni per le città più amate, con la mappa che preferisci.</span></div></li>
+      <li><i data-ic="route"></i><div><b>Pianifica a modo tuo</b><span>Scegli alloggio, giorni e tappe: il percorso si adatta.</span></div></li>
+    </ul><button class="btn big" id="in1">Continua</button></div>
+  <div class="step" hidden><div class="ico"><i data-ic="shield"></i></div><h1>La tua privacy</h1><p class="sub">Niente account, niente pubblicità, niente tracciamento.</p>
+    <ul class="feat">
+      <li><i data-ic="pin"></i><div><b>I dati restano con te</b><span>Itinerari e preferenze sono salvati solo su questo dispositivo.</span></div></li>
+      <li><i data-ic="info"></i><div><b>Nessun cookie di tracciamento</b><span>Si usa solo la memoria del browser per ricordare le tue scelte.</span></div></li>
+      <li><i data-ic="trash"></i><div><b>Cancelli quando vuoi</b><span>Dalle impostazioni, con un tocco.</span></div></li>
+    </ul><button class="btn big" id="in2">Accetto e continuo</button><button class="btn sec big" id="inPriv">Leggi l’informativa</button></div>
+  <div class="step" hidden><div class="ico"><i data-ic="locate"></i></div><h1>La tua posizione</h1><p class="sub">Serve per vederti sulla mappa. Resta sul tuo telefono. Se scegli “Non ora”, te lo richiedo alla prossima apertura.</p>
+    <button class="btn big" id="inGeoYes">Attiva la posizione</button><button class="btn sec big" id="inGeoNo">Non ora</button></div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
 </div>
-<div id="stats" class="modal" hidden><div class="sheet glass"><button class="x">✕</button><h2>I miei viaggi</h2><div id="statsNum"></div><canvas id="card" width="1080" height="1920"></canvas><div class="row"><button id="imgShare">Condividi immagine</button><button id="imgSave">Salva</button></div><div id="statsList" class="mu"></div></div></div>
-<div id="share" class="modal" hidden><div class="sheet glass"><button class="x">✕</button><h2>Condividi itinerario</h2>
-<p class="mu">Giorno per il tracciato su Maps:</p><select id="shDay"></select>
-<button class="vbtn" id="shPdf">📄 PDF dell’itinerario<small>Tutti i giorni, con mini-mappa e tappe</small></button>
-<button class="vbtn" id="shMaps">🗺️ Tracciato su Maps<small>Link di Google Maps con le tappe del giorno scelto</small></button>
-<button class="vbtn" id="shLink">🔗 Link di Gaia<small>Apre questo itinerario nell’app</small></button></div></div>
 <div id="toast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>

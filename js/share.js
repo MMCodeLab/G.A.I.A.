@@ -160,7 +160,7 @@ var Share = (function () {
   $('imgShare').onclick = function () { $('card').toBlob(function (b) { deliver(b, 'gaia-il-mio-giro-del-mondo.png'); }, 'image/png'); };
   $('imgSave').onclick = function () { $('card').toBlob(function (b) { download(b, 'gaia-il-mio-giro-del-mondo.png'); }, 'image/png'); };
   [].forEach.call(document.querySelectorAll('.modal'), function (m) {
-    m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('x')) m.hidden = true; });
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.x')) m.hidden = true; });
   });
   return { menu: menu, stats: stats };
 })();

@@ -1,0 +1,101 @@
+{
+ "name": "Il Cairo",
+ "center": [
+  30.04,
+  31.24
+ ],
+ "zoom": 11,
+ "minZoom": 10,
+ "bounds": [
+  [
+   29.9,
+   31.05
+  ],
+  [
+   30.2,
+   31.45
+  ]
+ ],
+ "places": [
+  {
+   "n": "Piramidi di Giza e Sfinge",
+   "ll": [
+    29.9792,
+    31.1342
+   ],
+   "w": "Giza pyramid complex",
+   "d": "Le piramidi di Cheope, Chefren e Micerino con la Grande Sfinge.",
+   "t": "Vai la mattina presto. Meglio una guida ufficiale o prenotata."
+  },
+  {
+   "n": "Grand Egyptian Museum",
+   "ll": [
+    29.9942,
+    31.119
+   ],
+   "w": "Grand Egyptian Museum",
+   "d": "Il grande museo vicino alle piramidi, con la collezione di Tutankhamon.",
+   "t": "Verifica apertura e biglietti sul sito ufficiale."
+  },
+  {
+   "n": "Museo Egizio e Piazza Tahrir",
+   "ll": [
+    30.0478,
+    31.2336
+   ],
+   "w": "Egyptian Museum",
+   "d": "Il museo storico di piazza Tahrir, con migliaia di reperti dell’antico Egitto.",
+   "t": "Controlla quali collezioni sono ancora esposte qui."
+  },
+  {
+   "n": "Cittadella di Saladino",
+   "ll": [
+    30.0287,
+    31.2599
+   ],
+   "w": "Saladin Citadel of Cairo",
+   "d": "Fortezza medievale con la moschea di Muhammad Ali, che domina la città.",
+   "t": "Spalle e ginocchia coperte."
+  },
+  {
+   "n": "Moschea di Ibn Tulun",
+   "ll": [
+    30.0287,
+    31.2497
+   ],
+   "w": "Mosque of Ibn Tulun",
+   "d": "Una delle più antiche moschee del Cairo, con grande cortile e minareto a spirale.",
+   "t": "Togli le scarpe all’ingresso."
+  },
+  {
+   "n": "Khan el-Khalili",
+   "ll": [
+    30.0478,
+    31.2625
+   ],
+   "w": "Khan el-Khalili",
+   "d": "Il grande bazar storico, tra spezie, lampade e gioielli.",
+   "t": "Contratta sempre il prezzo."
+  },
+  {
+   "n": "Cairo Copta",
+   "ll": [
+    30.0054,
+    31.2305
+   ],
+   "w": "Coptic Cairo",
+   "d": "Quartiere cristiano con la Chiesa Sospesa e antiche chiese.",
+   "t": "Vicino c’è la metro Mar Girgis."
+  },
+  {
+   "n": "Torre del Cairo",
+   "ll": [
+    30.0459,
+    31.2243
+   ],
+   "w": "Cairo Tower",
+   "d": "Torre di 187 metri sull’isola di Zamalek, con vista panoramica.",
+   "t": "Meglio al tramonto."
+  }
+ ]
+}

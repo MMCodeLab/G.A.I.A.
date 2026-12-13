@@ -1,8 +1,13 @@
 [
  {
-  "name": "BETA 3",
+  "name": "BETA 4",
   "path": "../../",
-  "note": "Ultima versione"
+  "note": "Grafica Apple, introduzione, tipi di mappa, privacy"
+ },
+ {
+  "name": "BETA 3",
+  "path": "../beta3/",
+  "note": "Giorni, percorso nell’app, visitati, PDF e link"
  },
  {
   "name": "BETA 2",
